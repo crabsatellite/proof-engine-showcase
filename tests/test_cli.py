@@ -26,7 +26,8 @@ class ShowcaseCLI(unittest.TestCase):
     def command(self, *args, success=True):
         result = subprocess.run(
             [sys.executable, "-m", "proof_engine_showcase.cli", *map(str, args)],
-            capture_output=True, encoding="utf-8", timeout=20,
+            # Interpreter startup on a slow Windows filesystem can dominate these calls.
+            capture_output=True, encoding="utf-8", timeout=90,
         )
         if success:
             self.assertEqual(result.returncode, 0, result.stderr)
