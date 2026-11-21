@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "title": "Build a square out of odd numbers",
+  "language": "en",
+  "reader_start": "Read small whole numbers, count squares, and add.",
+  "statement": "For every positive whole number n, the sum of the first n positive odd numbers is n².",
+  "scope": "A square made of unit tiles demonstrates the identity for all positive whole numbers. The control shows only sizes 1 through 8.",
+  "source_version": "Self-contained proof, example revision 2",
+  "source_locator": "index.html, Why the rule keeps working",
+  "source_url": "#proof",
+  "preparer": "showcase-maintainer",
+  "assets": ["index.html"]
+}

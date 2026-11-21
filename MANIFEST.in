@@ -1,0 +1,4 @@
+include tests/test_cli.py
+include tests/check_example.py
+include examples/odd-sums/index.html
+include examples/odd-sums/exhibit.json

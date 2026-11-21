@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build a square out of odd numbers</title>
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #f8f6ed;
+    --ink: #1d302c;
+    --accent: #ba4d35;
+    --line: #a9b7a9;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 1.05rem/1.65 "DM Sans", system-ui, sans-serif;
+  }
+  main { width: min(44rem, calc(100% - 2rem)); margin: 2rem auto 5rem; }
+  header { border-bottom: 1px solid var(--line); padding-bottom: .7rem; }
+  h1, h2 { font-family: "Instrument Serif", Georgia, serif; line-height: 1.12; }
+  h1 { font-size: clamp(2.3rem, 8vw, 4.4rem); margin: 1.8rem 0 .7rem; }
+  h2 { font-size: 1.8rem; margin-top: 2rem; }
+  a { color: #235b4b; text-underline-offset: .2em; }
+  figure { margin: 1.4rem 0; padding: 1rem; border: 1px solid var(--line); background: #e7eee2; }
+  .controls { display: flex; flex-wrap: wrap; gap: .6rem; }
+  button {
+    font: inherit;
+    font-weight: 700;
+    color: white;
+    background: #244b40;
+    border: 1px solid #244b40;
+    border-radius: .35rem;
+    padding: .5rem .85rem;
+  }
+  button:disabled { color: #46534e; background: #d4ddd3; border-color: #88988e; }
+  :focus-visible { outline: 3px solid #134ca0; outline-offset: 3px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(var(--side), minmax(0, 1fr));
+    width: min(15rem, 100%);
+    margin: 1rem 0;
+    gap: .23rem;
+  }
+  .tile { aspect-ratio: 1; background: #37665a; border: 1px solid #23433b; border-radius: .15rem; }
+  .new { background: #f3b7a1; border: 2px dashed #742e1e; }
+  figcaption p { margin: .4rem 0; }
+  .claim { border-left: 4px solid var(--accent); padding-left: 1rem; }
+  summary { cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
+</style>
+<main>
+  <header><a href="#result">Go to the result</a></header>
+  <h1>Build a square out of odd numbers</h1>
+  <p>Start with one tile. To make the next bigger square, add a column on the right and a row underneath. How many tiles do you have to add?</p>
+  <figure>
+    <div class="controls">
+      <button id="grow" type="button">Make it bigger</button>
+      <button id="shrink" type="button">Make it smaller</button>
+    </div>
+    <div class="grid" id="grid" aria-hidden="true"></div>
+    <figcaption aria-live="polite">
+      <p id="stage"></p>
+      <p id="total"></p>
+    </figcaption>
+    <noscript>Try this with paper squares. Start with one tile, then add a column of one and a row of two to make a 2 by 2 square.</noscript>
+  </figure>
+  <p>The tiles added in the latest step have dashed borders. When you go from a square 2 tiles across to one 3 tiles across, count 2 tiles down the new column. Then count 3 tiles in the new row. You added 5 tiles.</p>
+  <section id="proof">
+    <h2>Why the rule keeps working</h2>
+    <p>To go from a square 4 tiles across to one 5 tiles across, the new column has 4 tiles. The bottom row has 5, including the new bottom-right corner. The corner belongs to the bottom row, so each new tile gets counted once.</p>
+    <p>The same counting works at every size. If the old square is <var>m</var> tiles across, the new column has <var>m</var> tiles. The new row has <var>m</var> tiles before the corner, plus the corner itself.</p>
+    <p>Pair each tile in the new column with one of the new row's tiles before the corner. Every tile gets a partner except the corner. A number that leaves one tile without a partner when you group tiles into twos is called <strong>odd</strong>. One tile on its own is odd too.</p>
+    <p>Each time the old square is one tile wider, the new column and row each gain one tile. The next layer therefore has two more tiles than the last one.</p>
+    <p>Start at one tile and add the layers in order. The totals come from adding 1, then 3, then 5, then 7, and so on. At every step you also have a square: one row per tile across, with the same number of tiles in each row.</p>
+  </section>
+  <section id="result">
+    <h2>The result</h2>
+    <p class="claim">Choose any positive whole number <var>n</var>. Add the first <var>n</var> positive odd numbers. The result is <var>n</var> times <var>n</var>, written <var>n</var>².</p>
+    <p>The buttons stop at 8 so the grid stays small. The column-and-row argument works for every positive whole-number size.</p>
+    <details>
+      <summary>Try a size outside the picture</summary>
+      <p>Imagine a square 10 tiles across. How many tiles must you add to make it 11 across? Explain how you counted the bottom-right corner.</p>
+      <details>
+        <summary>Check your reasoning</summary>
+        <p>Add a column of 10 and a bottom row of 11. That is 21 tiles, with the corner counted in the row.</p>
+      </details>
+    </details>
+  </section>
+</main>
+<script>
+  const grid = document.querySelector("#grid");
+  const stage = document.querySelector("#stage");
+  const total = document.querySelector("#total");
+  const grow = document.querySelector("#grow");
+  const shrink = document.querySelector("#shrink");
+  let side = 1;
+
+  function render() {
+    grid.style.setProperty("--side", side);
+    const tiles = [];
+    for (let row = 0; row < side; row++) {
+      for (let col = 0; col < side; col++) {
+        const tile = document.createElement("span");
+        const newest = row === side - 1 || col === side - 1;
+        tile.className = newest ? "tile new" : "tile";
+        tiles.push(tile);
+      }
+    }
+    grid.replaceChildren(...tiles);
+    stage.textContent = side === 1
+      ? "Start with one tile."
+      : "Latest layer: " + (side - 1) + " in the column and " + side + " in the row.";
+    const odds = Array.from({length: side}, (_, index) => 2 * index + 1);
+    total.textContent = odds.join(" + ") + " = " + (side * side) + " tiles.";
+    if (side === 8 && document.activeElement === grow) shrink.focus();
+    if (side === 1 && document.activeElement === shrink) grow.focus();
+    grow.disabled = side === 8;
+    shrink.disabled = side === 1;
+  }
+
+  grow.addEventListener("click", () => { side++; render(); });
+  shrink.addEventListener("click", () => { side--; render(); });
+  render();
+</script>
+</html>
