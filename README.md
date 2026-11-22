@@ -6,7 +6,7 @@ Give an AI a mathematical result, its source, and the people you want to reach. 
 
 The assistant checks the source, chooses and tests examples, writes the page, runs browser checks, and arranges mathematical review and independent reading. You choose the audience and what the exhibit should cover, and authorize hosting or sharing when requested. The AI explains a proof detail where the reader first needs it. Open the underlying review records, hashes or workflow when they answer a question about the page or the user asks to audit it.
 
-New to the full workflow? Start with the [Proof Engine first-project guide](https://github.com/crabsatellite/proof-engine-research#new-to-proof-engine).
+New to the full workflow? Start with the [Proof Engine first-project guide](https://github.com/crabsatellite/proof-engine-research#new-to-proof-engine). Use Showcase directly for a bounded existing result and its sources. [Entry points and handoffs](https://github.com/crabsatellite/proof-engine-research/blob/main/skills/proof-engine-research/references/entry-points.md)
 
 ## Setup for the assistant
 

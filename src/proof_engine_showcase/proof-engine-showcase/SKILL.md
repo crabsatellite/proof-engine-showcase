@@ -12,6 +12,11 @@ limitation before internal record formats. Introduce mathematical details where
 a reader needs them. Show Skill mechanics when the user asks to reproduce or
 audit the work. Start from the supplied result or paper. Reuse suitable interactive material and public result pages. A prior Understanding session is optional.
 
+An existing bounded result with an inspectable source can enter Showcase
+directly. Establish the audience's actual or intended starting knowledge.
+Use familiar ideas directly and introduce any unfamiliar concept before relying
+on it.
+
 For a first-project handoff, ask the reader who demonstrated understanding to
 identify the central idea another person should be able to reuse. Use their
 actual contribution, preserve the proof and manuscript versions, and link the
