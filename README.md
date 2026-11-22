@@ -28,7 +28,7 @@ Open `dist-example/index.html` in a browser. The example runs offline. The draft
 
 ## Review the actual page
 
-Ask a fresh reader to start from the intended background and stop at the first gap they cannot justify. Repair that exact point. Use a new reader to read the revised page without the earlier explanation. Ask them to explain the result, apply it to a new example, and identify its scope. A separate mathematical reviewer checks the claim and its source. Record whether each reader is human or simulated.
+For a general audience, choose a result or bounded part they can inspect. A counterexample page shows both why the object is allowed and where the claim fails. Keep the full result and sources available when the page covers only a part. Ask a fresh reader to start from the intended background and stop at the first gap they cannot justify. Repair that exact point. Use a new reader to read the revised page without the earlier explanation. Ask them to explain the result, apply it to a new example, and identify its scope. A separate mathematical reviewer checks the claim and its source. Record whether each reader is human or simulated.
 
 Use the [technical reference](#technical-reference) to build an export bound to the actual three review records. The CLI checks the record structure and version binding. Actual reviewers assess the mathematics and reading. An existing [Understanding](https://github.com/crabsatellite/proof-engine-understanding) session can supply material, and Showcase can also start directly from a source with an explicitly bounded result. For the first-project route, start after the reader has demonstrated understanding.
 Extract the idea with the reader, retain the exact draft and Lean proof versions,

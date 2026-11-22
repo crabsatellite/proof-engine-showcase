@@ -29,7 +29,11 @@ while its Understanding completion receipt is current.
 
 Read the actual source. Identify its version, author, exact claim, hypotheses, proof idea, scope and evidence locator. If the request covers a whole result, one example or lemma is an intermediate delivery. Mark conjectures, prior work and illustrative calculations at the point where readers might mistake them for the result.
 
-Record the intended reader's starting skills. Start with the smallest concrete instance of the paper's actual objects. Work up to the precise claim, introducing each symbol, operation and inference when the next step needs it. Offer short prerequisite branches where useful. Let experts jump to the statement and source.
+Record the intended reader's starting skills. Start with the smallest concrete instance of the paper's actual objects. Work up to the precise claim, introducing each symbol, operation and inference when the next step needs it. Offer short prerequisite branches where useful. Let experts jump to the statement and source. When the complete result is
+too hard for the intended audience, offer a smaller supported statement or
+counterexample with an inspectable test. Show every hypothesis the witness
+satisfies and which conclusion fails. Link the fuller result, and state the
+page's narrower claim or teaching scope.
 
 ## Build the exhibit
 
