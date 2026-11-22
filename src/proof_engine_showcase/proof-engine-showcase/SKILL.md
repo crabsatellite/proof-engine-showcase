@@ -12,6 +12,14 @@ limitation before internal record formats. Introduce mathematical details where
 a reader needs them. Show Skill mechanics when the user asks to reproduce or
 audit the work. Start from the supplied result or paper. Reuse suitable interactive material and public result pages. A prior Understanding session is optional.
 
+For a first-project handoff, ask the reader who demonstrated understanding to
+identify the central idea another person should be able to reuse. Use their
+actual contribution, preserve the proof and manuscript versions, and link the
+page to the exact result and evidence. Add `first_project_session` to
+the exhibit manifest and pass the actual project with `--understanding-project`
+to the freeze and build commands. The first-project handoff is ready only
+while its Understanding completion receipt is current.
+
 ## Set the target
 
 Read the actual source. Identify its version, author, exact claim, hypotheses, proof idea, scope and evidence locator. If the request covers a whole result, one example or lemma is an intermediate delivery. Mark conjectures, prior work and illustrative calculations at the point where readers might mistake them for the result.

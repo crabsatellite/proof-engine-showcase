@@ -72,12 +72,40 @@ def file_bytes(root, name):
     return current.read_bytes()
 
 
-def snapshot(manifest):
+def _first_project_receipt(project: Path, session: str, key: Path | None) -> str:
+    try:
+        from paper_infrastructure.errors import PaperInfrastructureError
+        from paper_infrastructure.io import resolve_inside
+        from proof_engine_understanding.understanding import inspect_session
+    except ModuleNotFoundError as exc:
+        raise ExhibitError("A first-project exhibit requires Understanding and Paper Infrastructure") from exc
+    project = project.resolve()
+    try:
+        path = resolve_inside(project, session).with_suffix(".completion.json")
+        if not path.resolve().is_relative_to(project) or not path.is_file():
+            raise ExhibitError("First-project exhibit requires a current Understanding completion receipt")
+        before = path.read_bytes()
+        report = inspect_session(project, session, verify_kernel=True, key=key)
+        human_review = report.get("human_endpoint_review") or {}
+        if not (
+            report["complete"]
+            and report["completion_receipt"] == "current"
+            and human_review.get("required") is True
+            and human_review.get("status") == "declared-human-review-recorded"
+            and path.read_bytes() == before
+        ):
+            raise ExhibitError("Understanding completion or human endpoint review is missing or stale")
+    except PaperInfrastructureError as exc:
+        raise ExhibitError(f"Cannot verify first-project Understanding evidence: {exc}") from exc
+    return sha256(before).hexdigest()
+
+
+def snapshot(manifest, understanding_project=None, understanding_key=None):
     manifest = manifest.resolve()
     spec = as_mapping(read_json(manifest), "Exhibit manifest")
     if type(spec.get("schema")) is not int or spec["schema"] != SCHEMA:
         raise ExhibitError(f"Expected exhibit schema {SCHEMA}")
-    unknown = spec.keys() - {*METADATA, "schema", "assets", "source_url"}
+    unknown = spec.keys() - {*METADATA, "schema", "assets", "source_url", "first_project_session"}
     if unknown:
         raise ExhibitError("Unknown manifest fields: " + ", ".join(sorted(unknown)))
     metadata = {key: field(spec, key) for key in METADATA}
@@ -87,6 +115,14 @@ def snapshot(manifest):
     if not external and not re.fullmatch(r"#[a-zA-Z][a-zA-Z0-9_-]*", source_url):
         raise ExhibitError("source_url must be an HTTP(S) URL without credentials or a page anchor")
     metadata["source_url"] = source_url
+    if "first_project_session" in spec:
+        if understanding_project is None:
+            raise ExhibitError("Pass --understanding-project for a first-project exhibit")
+        metadata["understanding_completion_sha256"] = _first_project_receipt(
+            understanding_project, field(spec, "first_project_session"), understanding_key,
+        )
+    elif understanding_project is not None or understanding_key is not None:
+        raise ExhibitError("Add first_project_session to the exhibit manifest to verify an Understanding handoff")
     names = spec.get("assets")
     if not isinstance(names, list) or "index.html" not in names:
         raise ExhibitError("assets must list index.html and all distributable files")
@@ -142,8 +178,8 @@ def check_reviews(record, path):
     return accepted["cold-reader"]["reader_type"].strip()
 
 
-def build(manifest, output, reviews, draft):
-    record, assets = snapshot(manifest)
+def build(manifest, output, reviews, draft, understanding_project=None, understanding_key=None):
+    record, assets = snapshot(manifest, understanding_project, understanding_key)
     reader_type = None if draft else check_reviews(record, reviews)
     output = output.resolve()
     if output.exists():
@@ -163,6 +199,7 @@ def build(manifest, output, reviews, draft):
         "digest": record["digest"],
         "status": "draft" if draft else "review-records-checked",
         "reader_type": reader_type,
+        "first_project": "understanding_completion_sha256" in record,
     }
 
 
@@ -204,6 +241,9 @@ def main(argv=None):
     mode = package.add_mutually_exclusive_group(required=True)
     mode.add_argument("--draft", action="store_true", help="package for local review")
     mode.add_argument("--reviews", type=Path, help="require three current review records")
+    for command in (freeze, package):
+        command.add_argument("--understanding-project", type=Path)
+        command.add_argument("--understanding-key", type=Path)
     skill = commands.add_parser("install-skill", help="install the bundled Codex skill")
     codex_home = os.environ.get("CODEX_HOME")
     default_skills = (Path(codex_home) if codex_home else Path.home() / ".codex") / "skills"
@@ -212,9 +252,12 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         if args.command == "freeze":
-            result, _ = snapshot(args.manifest)
+            result, _ = snapshot(args.manifest, args.understanding_project, args.understanding_key)
         elif args.command == "build":
-            result = build(args.manifest, args.output, args.reviews, args.draft)
+            result = build(
+                args.manifest, args.output, args.reviews, args.draft,
+                args.understanding_project, args.understanding_key,
+            )
         else:
             result = install_skill(args.skills_dir, args.replace)
     except (ValueError, OSError) as exc:

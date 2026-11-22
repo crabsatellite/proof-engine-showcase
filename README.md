@@ -6,6 +6,8 @@ Give an AI a mathematical result, its source, and the people you want to reach. 
 
 The assistant checks the source, chooses and tests examples, writes the page, runs browser checks, and arranges mathematical review and independent reading. You choose the audience and what the exhibit should cover, and authorize hosting or sharing when requested. The AI explains a proof detail where the reader first needs it. Open the underlying review records, hashes or workflow when they answer a question about the page or the user asks to audit it.
 
+New to the full workflow? Start with the [Proof Engine first-project guide](https://github.com/crabsatellite/proof-engine-research#new-to-proof-engine).
+
 ## Setup for the assistant
 
 Start from an accessible checkout or a supplied distribution. Each linked private repository requires its own granted access. For a fresh setup, create an environment with `python -m venv .venv` and use its Python and CLI executables.
@@ -28,7 +30,20 @@ Open `dist-example/index.html` in a browser. The example runs offline. The draft
 
 Ask a fresh reader to start from the intended background and stop at the first gap they cannot justify. Repair that exact point. Use a new reader to read the revised page without the earlier explanation. Ask them to explain the result, apply it to a new example, and identify its scope. A separate mathematical reviewer checks the claim and its source. Record whether each reader is human or simulated.
 
-Use the [technical reference](#technical-reference) to build an export bound to the actual three review records. The CLI checks the record structure and version binding. Actual reviewers assess the mathematics and reading. An existing [Understanding](https://github.com/crabsatellite/proof-engine-understanding) session can supply material, and Showcase can also start directly from a source with an explicitly bounded result. When starting from a 3.0 outcome, retain its draft and Lean proof versions.
+Use the [technical reference](#technical-reference) to build an export bound to the actual three review records. The CLI checks the record structure and version binding. Actual reviewers assess the mathematics and reading. An existing [Understanding](https://github.com/crabsatellite/proof-engine-understanding) session can supply material, and Showcase can also start directly from a source with an explicitly bounded result. For the first-project route, start after the reader has demonstrated understanding.
+Extract the idea with the reader, retain the exact draft and Lean proof versions,
+and keep the resulting page linked to the claims, assumptions and supporting evidence.
+
+## First-project handoff
+
+Build the exhibit after the first-project reader has completed the verified
+Understanding session. Add `first_project_session` to the exhibit manifest with
+the project's relative session record path. For `freeze` and `build`, pass
+`--understanding-project <project>` and, when needed, `--understanding-key <key>`
+from the same local environment. The checker re-verifies the completion receipt
+and binds its digest to the exhibit. Ask the mathematical reviewer to confirm
+that the exhibit's scope matches the result and explanation it inherits.
+The exported page stores only the allowlisted website files.
 
 ## Technical reference
 

@@ -104,6 +104,14 @@ class ShowcaseCLI(unittest.TestCase):
                 self.command("build", self.manifest, self.output, "--draft", success=False)
                 self.assertFalse(self.output.exists())
 
+    def test_first_project_exhibit_requires_its_understanding_project(self):
+        self.write_spec(first_project_session="session.json")
+        error = self.command("freeze", self.manifest, success=False)
+        self.assertIn("Pass --understanding-project", error)
+        error = self.command("build", self.manifest, self.output, "--draft", success=False)
+        self.assertIn("Pass --understanding-project", error)
+        self.assertFalse(self.output.exists())
+
     def test_source_and_manifest_validation(self):
         self.write_spec(source_url="file:///my-source.pdf")
         self.assertIn("source_url", self.command("freeze", self.manifest, success=False))
