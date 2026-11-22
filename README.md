@@ -1,27 +1,47 @@
 # Proof Engine Showcase
 
-Proof Engine 4.0 turns a mathematical result into a standalone web exhibit. A visitor can start with a concrete example, reach the precise claim, and inspect the reasoning and its source. Software version **0.1.0**.
+Give an AI a mathematical result, its source, and the people you want to reach. Showcase 4.0 produces a self-contained web page whose readers can go from a concrete example to the exact conclusion and its limits.
 
-## Install and try the example
+“Make an interactive page for a reader who can count and add. Start from these notes and let them discover why the identity works.”
 
-With Python 3.11 or newer, run from the repository root.
+The assistant checks the source, chooses and tests examples, writes the page, runs browser checks, and arranges mathematical review and independent reading. You choose the audience and what the exhibit should cover, and authorize hosting or sharing when requested. The AI explains a proof detail where the reader first needs it. Open the underlying review records, hashes or workflow when they answer a question about the page or the user asks to audit it.
+
+## Setup for the assistant
+
+Start from an accessible checkout or a supplied distribution. Each linked private repository requires its own granted access. For a fresh setup, create an environment with `python -m venv .venv` and use its Python and CLI executables.
+
+Use Python 3.11 or newer. In an isolated environment, run from this checkout:
 
 ```sh
 python -m pip install .
-proof-engine-showcase install-skill
+proof-engine-showcase --version
+proof-engine-showcase install-skill --skills-dir .agents/skills
 proof-engine-showcase freeze examples/odd-sums/exhibit.json
 proof-engine-showcase build examples/odd-sums/exhibit.json dist-example --draft
 ```
 
-Open `dist-example/index.html` in a browser. The example runs offline. A local wheel works in place of `.` in the install command. The installer uses the Codex skills directory and accepts `--skills-dir` for a different location. The bundled skill is also available at [SKILL.md](src/proof_engine_showcase/proof-engine-showcase/SKILL.md).
+The command above installs into the current Codex project. When working in another project, use its `.agents/skills` directory explicitly. An existing Skill is checked before replacement. Other assistants can read the bundled [SKILL.md](src/proof_engine_showcase/proof-engine-showcase/SKILL.md) directly. A supplied wheel also includes the Skill.
 
-## Prepare a result page
+Open `dist-example/index.html` in a browser. The example runs offline. The draft export means the page is ready to inspect.
+
+## Review the actual page
+
+Ask a fresh reader to start from the intended background and stop at the first gap they cannot justify. Repair that exact point. Use a new reader to read the revised page without the earlier explanation. Ask them to explain the result, apply it to a new example, and identify its scope. A separate mathematical reviewer checks the claim and its source. Record whether each reader is human or simulated.
+
+Use the [technical reference](#technical-reference) to build an export bound to the actual three review records. The CLI checks the record structure and version binding. Actual reviewers assess the mathematics and reading. An existing [Understanding](https://github.com/crabsatellite/proof-engine-understanding) session can supply material, and Showcase can also start directly from a source with an explicitly bounded result. When starting from a 3.0 outcome, retain its draft and Lean proof versions.
+
+## Technical reference
+
+<details>
+<summary>Manifest, review records, and browser checks</summary>
+
+### Prepare a result page
 
 Create a directory with `index.html`, its distributable assets, and a manifest like [the example](examples/odd-sums/exhibit.json). Write the exact statement and evidence boundary in the manifest and page. The source can be a URL to a frozen paper or archive or an anchor pointing to a complete self-contained argument on the page. Use an opaque preparer identifier. The `assets` array is the explicit distribution list. Omit review notes, workspaces, and private material from it and review the content of every selected file.
 
 Run `freeze` on the manifest. The printed digest binds the declared claim, source, scope, and exact file bytes. Use the [review procedure](src/proof_engine_showcase/proof-engine-showcase/SKILL.md) on the draft exported from those files.
 
-## Check delivery
+### Check delivery
 
 Save the actual review reports in a local JSON list. Each entry has a `role`, the `digest` from `freeze`, its own `actor`, a `verdict`, and an `evidence` object. Use `pass` only for a completed review.
 
@@ -39,7 +59,7 @@ proof-engine-showcase build path/to/exhibit.json reviewed-site --reviews path/to
 
 The output directory must be new. The build copies only the manifest's assets. The manifest and review notes stay outside the site unless independently authored as public assets. It returns the reviewed digest and the reader type without collecting reader data or hosting the page.
 
-## Run checks
+### Run checks
 
 ```sh
 python -m pip install -e .
@@ -53,3 +73,5 @@ python -m pip install playwright
 python -m playwright install chromium
 python tests/check_example.py dist-example/index.html
 ```
+
+</details>

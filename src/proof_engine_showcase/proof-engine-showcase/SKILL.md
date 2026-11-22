@@ -5,7 +5,12 @@ description: Build a standalone web exhibit for a mathematical result, then revi
 
 # Proof Engine Showcase
 
-Deliver a page a stranger can use without a live tutor. Start from the supplied result or paper. Reuse suitable interactive material and public result pages. A prior Understanding session is optional.
+Deliver a page a stranger can use without a live tutor. The user supplies the
+result, intended audience and publication decision. You verify the sources,
+build the page, test it, and obtain reviews. Describe the result and open
+limitation before internal record formats. Introduce mathematical details where
+a reader needs them. Show Skill mechanics when the user asks to reproduce or
+audit the work. Start from the supplied result or paper. Reuse suitable interactive material and public result pages. A prior Understanding session is optional.
 
 ## Set the target
 
