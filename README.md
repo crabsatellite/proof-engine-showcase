@@ -1,16 +1,45 @@
 # Proof Engine Showcase
 
-Give an AI a mathematical result, its source, and the people you want to reach. Showcase 4.0 produces a self-contained web page whose readers can go from a concrete example to the exact conclusion and its limits.
+**You are here · Showcase 4.0**
+
+Build a page that a new reader can use without a tutor.
+
+[Research 2.0](https://github.com/crabsatellite/proof-engine-research) · [Infrastructure 1.0](https://github.com/crabsatellite/proof-engine-infrastructure) · [Paper Infrastructure](https://github.com/crabsatellite/paper-infrastructure-public) · [Understanding 3.0](https://github.com/crabsatellite/proof-engine-understanding) · **Showcase 4.0**
+
+[Start here](#try-an-exhibit) · [First project](https://github.com/crabsatellite/proof-engine-research/blob/main/skills/proof-engine-research/references/first-project.md) · [Resume existing work](https://github.com/crabsatellite/proof-engine-research/blob/main/skills/proof-engine-research/references/entry-points.md)
+
+## How the tools fit together
+
+You can start here with a specific result and a source. For a guided first project, bring the current Understanding completion record. If a reader spots a flaw in the proof, return to Research before sharing the page.
+
+```mermaid
+flowchart TD
+    R["Research 2.0<br/>Investigate a question"]
+    R -. "Optional" .-> I["Infrastructure 1.0<br/>Track dependencies"]
+    R --> P["Paper Infrastructure<br/>Match paper and proof"]
+    I --> P
+    P -->|"Human review"| U["Understanding 3.0<br/>Explain and apply it"]
+    U -->|"Proof gap"| R
+    U -->|"Try again"| U
+    U --> S["Showcase 4.0<br/>Teach a new reader"]
+    S --> A(["A reader tries the idea"])
+    A -->|"Needs clarification"| S
+    A -->|"New question"| R
+    classDef here fill:#115e59,stroke:#2dd4bf,stroke-width:3px,color:#ffffff
+    class S here
+```
+
+The numbers mark generations of Proof Engine. For a first project, begin with Research. If you already have a proof, draft or teaching example, start where it fits.
+
+## Try an exhibit
 
 “Make an interactive page for a reader who can count and add. Start from these notes and let them discover why the identity works.”
 
 The assistant checks the source, chooses and tests examples, writes the page, runs browser checks, and arranges mathematical review and independent reading. You choose the audience and what the exhibit should cover, and authorize hosting or sharing when requested. The AI explains a proof detail where the reader first needs it. Open the underlying review records, hashes or workflow when they answer a question about the page or the user asks to audit it.
 
-New to the full workflow? Start with the [Proof Engine first-project guide](https://github.com/crabsatellite/proof-engine-research#new-to-proof-engine). Use Showcase directly for a bounded existing result and its sources. [Entry points and handoffs](https://github.com/crabsatellite/proof-engine-research/blob/main/skills/proof-engine-research/references/entry-points.md)
-
 ## Setup for the assistant
 
-Start from an accessible checkout or a supplied distribution. Each linked private repository requires its own granted access. For a fresh setup, create an environment with `python -m venv .venv` and use its Python and CLI executables.
+Clone [this repository](https://github.com/crabsatellite/proof-engine-showcase) or download its source. From the repository root, create a project environment with `python -m venv .venv` and use its Python and CLI executables.
 
 Use Python 3.11 or newer. In an isolated environment, run from this checkout:
 
