@@ -4,32 +4,41 @@
 
 Build a page that a new reader can use without a tutor.
 
-[Research 2.0](https://github.com/crabsatellite/proof-engine-research) · [Infrastructure 1.0](https://github.com/crabsatellite/proof-engine-infrastructure) · [Paper Infrastructure](https://github.com/crabsatellite/paper-infrastructure-public) · [Understanding 3.0](https://github.com/crabsatellite/proof-engine-understanding) · **Showcase 4.0**
+[Research 2.0](https://github.com/crabsatellite/proof-engine-research) · [Infrastructure 1.0](https://github.com/crabsatellite/proof-engine-infrastructure) · [Understanding 3.0](https://github.com/crabsatellite/proof-engine-understanding) · **Showcase 4.0**
 
 [Start here](#try-an-exhibit) · [First project](https://github.com/crabsatellite/proof-engine-research/blob/main/skills/proof-engine-research/references/first-project.md) · [Resume existing work](https://github.com/crabsatellite/proof-engine-research/blob/main/skills/proof-engine-research/references/entry-points.md)
 
 ## How the tools fit together
 
-You can start here with a specific result and a source. For a guided first project, bring the current Understanding completion record. If a reader spots a flaw in the proof, return to Research before sharing the page.
+Bring a result and its source directly to Showcase, or continue from a completed Understanding session. Ask a new reader to try the idea. Revise the first step they cannot follow and take any new questions back to Research.
 
 ```mermaid
 flowchart TD
-    R["Research 2.0<br/>Investigate a question"]
-    R -. "Optional" .-> I["Infrastructure 1.0<br/>Track dependencies"]
-    R --> P["Paper Infrastructure<br/>Match paper and proof"]
-    I --> P
-    P -->|"Human review"| U["Understanding 3.0<br/>Explain and apply it"]
-    U -->|"Proof gap"| R
+    T(["I have a topic"]) --> R["Research 2.0<br/>Propose a new question"]
+    Q(["I have a question"]) --> W["Work on the question"]
+    O(["I want an open problem"]) --> R2["Research 2.0<br/>Search public problems"]
+    R --> W
+    R2 --> W
+    W --> D["Research 2.0<br/>Develop a solution"]
+    W --> I["Infrastructure 1.0<br/>Check a claim or proof"]
+    D -. "Optional" .-> I
+    D --> E["Result and evidence"]
+    I --> E
+    B(["I already have a result"]) --> E
+    E -->|"Verified draft and proof"| U["Understanding 3.0<br/>Explain and apply it"]
+    E -->|"Result with a source"| S["Showcase 4.0<br/>Teach a new reader"]
+    U -->|"Proof gap"| D
     U -->|"Try again"| U
-    U --> S["Showcase 4.0<br/>Teach a new reader"]
+    U --> S
     S --> A(["A reader tries the idea"])
-    A -->|"Needs clarification"| S
-    A -->|"New question"| R
+    A -->|"Revise"| S
+    A -->|"New question"| W
+    A -->|"New topic"| R
     classDef here fill:#115e59,stroke:#2dd4bf,stroke-width:3px,color:#ffffff
     class S here
 ```
 
-The numbers mark generations of Proof Engine. For a first project, begin with Research. If you already have a proof, draft or teaching example, start where it fits.
+Research can propose questions, find public problems or develop solutions. The highlighted box shows where this repository fits.
 
 ## Try an exhibit
 
@@ -64,6 +73,8 @@ Extract the idea with the reader, retain the exact draft and Lean proof versions
 and keep the resulting page linked to the claims, assumptions and supporting evidence.
 
 ## First-project handoff
+
+For this route, install [Understanding 1.1 or later](https://github.com/crabsatellite/proof-engine-understanding) in the same environment. Standalone exhibits need only Showcase.
 
 Build the exhibit after the first-project reader has completed the verified
 Understanding session. Add `first_project_session` to the exhibit manifest with

@@ -74,11 +74,10 @@ def file_bytes(root, name):
 
 def _first_project_receipt(project: Path, session: str, key: Path | None) -> str:
     try:
-        from paper_infrastructure.errors import PaperInfrastructureError
-        from paper_infrastructure.io import resolve_inside
+        from proof_engine_understanding.evidence import resolve_inside
         from proof_engine_understanding.understanding import inspect_session
     except ModuleNotFoundError as exc:
-        raise ExhibitError("A first-project exhibit requires Understanding and Paper Infrastructure") from exc
+        raise ExhibitError("A first-project exhibit requires proof-engine-understanding 1.1 or newer") from exc
     project = project.resolve()
     try:
         path = resolve_inside(project, session).with_suffix(".completion.json")
@@ -95,7 +94,7 @@ def _first_project_receipt(project: Path, session: str, key: Path | None) -> str
             and path.read_bytes() == before
         ):
             raise ExhibitError("Understanding completion or human endpoint review is missing or stale")
-    except PaperInfrastructureError as exc:
+    except (OSError, ValueError, KeyError, TypeError) as exc:
         raise ExhibitError(f"Cannot verify first-project Understanding evidence: {exc}") from exc
     return sha256(before).hexdigest()
 
