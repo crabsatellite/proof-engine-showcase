@@ -130,3 +130,11 @@ python tests/check_example.py dist-example/index.html
 ```
 
 </details>
+
+## Research and citation
+
+Cite the result shown in the exhibit and give its source version. To report how the page was tested, also describe the task the reader tried and where the explanation changed.
+
+[The Proof Engine Programme](https://doi.org/10.2139/ssrn.7433118) describes the research goals. [Explore all four tools](https://crabresearch.com/research/proof-engine) to choose a starting point.
+
+For this software, cite [Proof Engine Showcase v0.2.0](https://github.com/crabsatellite/proof-engine-showcase/releases/tag/v0.2.0). The number 4.0 identifies this activity within Proof Engine. The tag identifies the source code.
