@@ -23,9 +23,13 @@ flowchart TD
     W --> I["Infrastructure 1.0<br/>Check a claim or proof"]
     D -. "Optional" .-> I
     D --> E["Result and evidence"]
+    E --> P["Review the manuscript and challenge its claims"]
+    P -->|"Repair a gap"| D
+    P -->|"Complete written argument"| V["Reviewed preprint"]
+    P -->|"Verify exact statements"| K["Matching Lean proof and receipt"]
     I --> E
     B(["I already have a result"]) --> E
-    E -->|"Verified draft and proof"| U["Understanding 3.0<br/>Explain and apply it"]
+    K -->|"Verified draft and proof"| U["Understanding 3.0<br/>Explain and apply it"]
     E -->|"Result with a source"| S["Showcase 4.0<br/>Teach a new reader"]
     U -->|"Proof gap"| D
     U -->|"Try again"| U
@@ -39,6 +43,12 @@ flowchart TD
 ```
 
 Research can propose questions, find public problems or develop solutions. The highlighted box shows where this repository fits.
+
+## Try a mathematical exhibit
+
+[Explore the Benzel tilings](https://crabresearch.com/benzel) in English or Chinese. Browse seven tilings of one board and 33 of another. Each has a single exceptional tile. Remove a step from the reconstructed argument and see what still follows.
+
+The [source and evidence](https://github.com/crabsatellite/proof-engine-infrastructure/blob/v2.6.2/docs/benzel.md) distinguish the recorded checks from the teaching diagram. This illustration was built with Infrastructure. For a Showcase project, apply the exhibit review and evidence rules below.
 
 ## Try an exhibit
 
